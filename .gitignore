@@ -1,4 +1,19 @@
-﻿node_modules/
-uploads/
+﻿# node / build
+node_modules/
+dist/
+build/
+
+# environment
 .env
-run.log
+.env.* 
+
+# OS / editor
+.DS_Store
+Thumbs.db
+
+# uploads (don’t push XLSX to GitHub)
+backend/uploads/
+
+# logs
+*.log
+backend/run.log
