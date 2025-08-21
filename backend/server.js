@@ -55,6 +55,23 @@ app.use(express.urlencoded({ extended: true }));
 app.use("/uploads", express.static(UPLOAD_DIR));          // serve uploaded files
 app.use(express.static(FRONTEND_DIR));                    // serve frontend assets
 
+// Serve static with sensible caching: no-cache for HTML, cache for assets
+app.use(express.static(FRONTEND_DIR, {
+  etag: true,
+  lastModified: true,
+  setHeaders: (res, filePath) => {
+    if (filePath.endsWith('.html')) {
+      res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate, proxy-revalidate');
+      res.setHeader('Pragma', 'no-cache');
+      res.setHeader('Expires', '0');
+    } else {
+      // cache assets for a week; change ?v=... when you ship
+      res.setHeader('Cache-Control', 'public, max-age=604800, immutable');
+    }
+  }
+}));
+app.get('/', (_req, res) => res.redirect('/login.html'));
+
 /* =========================
    HELPERS
    ========================= */
